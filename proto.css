@@ -418,6 +418,7 @@ body:has([data-view=home].on) .site-footer{background:#252928}
 @media(max-width:760px){.inside__door{bottom:44px}.inside>.amb{bottom:17%}.inside__note{bottom:8px}}
 /* Ambulance transfer: booked in an app */
 .app{display:grid;grid-template-columns:221px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,2vw,28px) 0;animation:rise-in .5s var(--ease) both}.app[hidden],.ask__body[hidden]{display:none}
-.app img{display:block;width:100%;height:auto;border-radius:19%}.app .big{margin:0 0 14px}.app p{margin:0;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35}.app .note{margin-top:14px;font-size:1.1rem}
+.app img{display:block;width:100%;height:auto;clip-path:inset(1px round 19%)}.app .big{margin:0 0 14px}.app p{margin:0;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35}.app .note{margin-top:14px;font-size:1.1rem}
 @media(max-width:760px){.app{grid-template-columns:1fr}.app img{width:150px}}
 @media(prefers-reduced-motion:reduce){.app{animation:none}}
+.news{padding:clamp(32px,5vw,72px) 0 clamp(48px,7vw,96px)}.news .app{width:fit-content;max-width:100%;margin-inline:auto}.news .note{color:rgba(242,240,234,.78)}
