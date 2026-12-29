@@ -416,3 +416,8 @@ body:has([data-view=home].on) .site-footer{background:#252928}
 .inside__note{position:absolute;z-index:5;left:max(20px,calc(50% - 620px));bottom:40px;margin:0;font-size:16px;color:rgba(242,240,234,.72)}
 @media(max-width:760px){.inside__note{left:0;right:0;bottom:4px;text-align:center;font-size:15px}}
 @media(max-width:760px){.inside__door{bottom:44px}.inside>.amb{bottom:17%}.inside__note{bottom:8px}}
+/* Ambulance transfer: booked in an app */
+.app{display:grid;grid-template-columns:221px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(16px,2vw,28px) 0;animation:rise-in .5s var(--ease) both}.app[hidden],.ask__body[hidden]{display:none}
+.app img{display:block;width:100%;height:auto;border-radius:19%}.app .big{margin:0 0 14px}.app p{margin:0;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.35}.app .note{margin-top:14px;font-size:1.1rem}
+@media(max-width:760px){.app{grid-template-columns:1fr}.app img{width:150px}}
+@media(prefers-reduced-motion:reduce){.app{animation:none}}
