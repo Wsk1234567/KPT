@@ -99,8 +99,8 @@ addEventListener('kpt:pick', e => setDistrict(e.detail));
 
 /* Contact: choose first, then only the questions that matter, with the slip filling in beside them */
 const form = $('#request'), DRAFT = KEY + '-ask', kinds = $$('#kinds button');
-const asks = { duty: ['venue', 'date', 'people'], transfer: ['from', 'to', 'date'], training: ['course', 'date', 'people'], join: ['area'], donate: ['gift'] };
-const said = { venue: 'Event', from: 'From', to: 'To', course: 'Course', area: 'Unit', gift: 'Help with', date: 'Date', people: 'People', name: 'Name', phone: 'Phone' };
+const asks = { duty: ['venue', 'date', 'people'], transfer: [], training: ['course', 'date', 'people'], join: ['area'], donate: ['gift'] };
+const said = { venue: 'Event', course: 'Course', area: 'Unit', gift: 'Help with', date: 'Date', people: 'People', name: 'Name', phone: 'Phone' };
 let kind = '';
 const value = k => { const v = form.elements[k].value.trim(); return k === 'date' && v ? day(v) : v; };
 function drawSlip() {
@@ -108,20 +108,22 @@ function drawSlip() {
   $('#slip').innerHTML = kind ? `<h3>${esc(form.elements.type.value)}</h3><dl>${keys.map(k => `<div class="${value(k) ? 'full-in' : ''}"><dt>${said[k]}</dt><dd>${esc(value(k)) || '&nbsp;'}</dd></div>`).join('')}</dl><p>${left ? left + ' to go' : 'Ready to send'}</p>` : '<h3>Your request</h3><p>Choose what you need. It fills in here.</p>';
 }
 function setKind(k, focus) {
+  const inApp = k === 'transfer'; // ambulances are booked in the Mana Ambulance app, not here
+  $('#app').hidden = !inApp; $('#askBody').hidden = inApp;
   kind = k; const b = kinds.find(x => x.dataset.k === k);
   kinds.forEach(x => x.setAttribute('aria-pressed', x === b)); form.elements.type.value = b.dataset.type;
   $$('[data-for]', form).forEach(l => { const on = l.dataset.for.split(' ').includes(k), f = $('input,select', l); l.hidden = !on; f.disabled = !on; f.required = on; });
   form.elements.name.required = form.elements.phone.required = true;
   $('#sent').hidden = true; form.hidden = false; form.classList.remove('in'); void form.offsetWidth; form.classList.add('in');
-  drawSlip(); if (focus) $('label:not([hidden]) input, label:not([hidden]) select', form).focus({ preventScroll: true });
+  drawSlip(); if (focus && !inApp) $('label:not([hidden]) input, label:not([hidden]) select', form).focus({ preventScroll: true });
 }
 const keep = () => { try { sessionStorage.setItem(DRAFT, JSON.stringify({ kind, ...Object.fromEntries(new FormData(form)) })); } catch {} };
-$('#kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setKind(b.dataset.k, true); keep(); const y = $('#askBody').getBoundingClientRect().top; if (y > innerHeight * .6) scrollTo({ top: scrollY + y - 130, behavior: calm ? 'auto' : 'smooth' }); });
+$('#kinds').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; setKind(b.dataset.k, true); keep(); const y = $(kind === 'transfer' ? '#app' : '#askBody').getBoundingClientRect().top; if (y > innerHeight * .6) scrollTo({ top: scrollY + y - 130, behavior: calm ? 'auto' : 'smooth' }); });
 form.addEventListener('input', () => { drawSlip(); keep(); });
 form.addEventListener('submit', e => {
   e.preventDefault();
   const id = 'KPT-' + String(state.next++).padStart(3, '0'), v = k => form.elements[k].value.trim();
-  const venue = { duty: v('venue'), transfer: `${v('from')} to ${v('to')}`, training: v('course'), join: 'New volunteer, ' + v('area'), donate: v('gift') }[kind];
+  const venue = { duty: v('venue'), training: v('course'), join: 'New volunteer, ' + v('area'), donate: v('gift') }[kind];
   state.requests.unshift({ id, unit: '', type: v('type'), name: v('name'), phone: v('phone'), date: asks[kind].includes('date') ? v('date') : '', venue, note: asks[kind].includes('people') ? v('people') + ' people' : '' });
   save(); form.reset(); try { sessionStorage.removeItem(DRAFT); } catch {}
   $('#ref').textContent = id; form.hidden = true; $('#sent').hidden = false; $('#sent').focus({ preventScroll: true }); $('#slip').classList.add('stamped');
